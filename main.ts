@@ -105,9 +105,11 @@ type Order =
  * that move. Each stays under the 50% weight cap (5000 bps); the rest stays in cash.
  */
 const CORE: { symbol: string; weight: number }[] = [
-  { symbol: 'TSLAX', weight: 0.50 },
-  { symbol: 'NVDAX', weight: 0.50 },
+  { symbol: 'TSLAX', weight: 0.42 },
+  { symbol: 'NVDAX', weight: 0.42 },
 ];
+// The remaining ~16% of equity is kept as cash so the sleeve always has room under the
+// per-symbol weight cap: a sleeve step that finds no room is skipped and the fill floor is missed.
 
 /** The sleeve that clears the 20-fill guardrail: the 1 USDC floor plus room for a slipped fill. */
 const SLEEVE_QUOTA_UNITS = 1_020_000n; // 1.02 USDC in quote units
@@ -136,7 +138,7 @@ const held = new Map<string, bigint>();
 
 let coreDone = false;
 let sleeveCyclesLeft = 0;
-let sleeveOut = false;
+let sleeveOut = true; // start "out": the first sleeve step must BUY, never sell a position we do not hold
 let sleeveSymbol: string | null = null;
 let nextSleeveBar = SLEEVE_FIRST_BAR;
 let orderNo = 0;
