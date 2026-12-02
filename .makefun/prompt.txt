@@ -1,16 +1,1 @@
-Build a long-only multi-symbol trading bot for make.fun's stocks-race-24h bounty.
-
-Target: slug stocks-race-24h-20261201-0400. Four tokenized stocks (NVDAX, QQQX, SPYX, TSLAX)
-against USDC, 1,440 one-minute bars per asset in the dev window, 1,000 USDC of paper money.
-
-Deliverables: main.ts at the repository root speaking agent-fun/bars-replay/v1 over stdin/stdout,
-MIT LICENSE, .makefun/owner.json claim file, README with the make.fun badges, and a transcript
-bundle of the sessions that built it.
-
-Constraints that matter: a round trip costs about 42 bps in fee (10 bps each way), slippage
-(5 bps each way) and price impact, so the bot must finish the dev window with a net PnL above 0
-or it never races; it also needs at least 20 filled orders and a maximum drawdown of 25% or less
-on the race window to rank with the others.
-
-Characterise the dev bars first (per-symbol volatility against the 42 bps toll), then hold
-exposure with minimum churn rather than scalping.
+Build a tokenized-stock paper trading bot for the make.fun stocks-race-24h bounty as @white-zombie: trade NVDAx, QQQx, SPYx and TSLAx minute by minute on the bars-replay harness, hold a core book, clear the fill floor with a minimum-cost sleeve, and keep drawdown low.
